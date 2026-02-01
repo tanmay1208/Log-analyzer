@@ -1,0 +1,106 @@
+
+  .   ____          _            __ _ _
+ /\\ / ___'_ __ _ _(_)_ __  __ _ \ \ \ \
+( ( )\___ | '_ | '_| | '_ \/ _` | \ \ \ \
+ \\/  ___)| |_)| | | | | || (_| |  ) ) ) )
+  '  |____| .__|_| |_|_| |_\__, | / / / /
+ =========|_|==============|___/=/_/_/_/
+ :: Spring Boot ::               (v2.7.14)
+
+2026-01-27 20:11:37.228  INFO 10348 --- [           main] c.z.diagnosis.LogDiagnosisApplication    : Starting LogDiagnosisApplication v1.0.0 using Java 17.0.12 on TANMAYKH01 with PID 10348 (C:\Users\tanmaykh\.vscode\log-diagnosis-tool\target\log-diagnosis-tool-1.0.0.jar started by tanmaykh in C:\Users\tanmaykh\.vscode\log-diagnosis-tool)
+2026-01-27 20:11:37.237  INFO 10348 --- [           main] c.z.diagnosis.LogDiagnosisApplication    : No active profile set, falling back to 1 default profile: "default"
+2026-01-27 20:11:43.104  INFO 10348 --- [           main] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-01-27 20:11:43.115  INFO 10348 --- [           main] org.apache.catalina.core.StandardEngine  : Starting Servlet engine: [Apache Tomcat/9.0.78]
+2026-01-27 20:11:43.391  INFO 10348 --- [           main] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-01-27 20:11:43.934  INFO 10348 --- [           main] o.hibernate.jpa.internal.util.LogHelper  : HHH000204: Processing PersistenceUnitInfo [name: default]
+2026-01-27 20:11:44.178  INFO 10348 --- [           main] org.hibernate.Version                    : HHH000412: Hibernate ORM core version 5.6.15.Final
+2026-01-27 20:11:44.809  INFO 10348 --- [           main] o.hibernate.annotations.common.Version   : HCANN000001: Hibernate Commons Annotations {5.1.2.Final}
+2026-01-27 20:11:45.204  INFO 10348 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Starting...
+2026-01-27 20:11:46.283  INFO 10348 --- [           main] com.zaxxer.hikari.HikariDataSource       : HikariPool-1 - Start completed.
+2026-01-27 20:11:46.324  INFO 10348 --- [           main] org.hibernate.dialect.Dialect            : HHH000400: Using dialect: org.hibernate.dialect.H2Dialect
+2026-01-27 20:11:48.749  WARN 10348 --- [           main] o.h.t.s.i.ExceptionHandlerLoggedImpl     : GenerationTarget encountered exception accepting command : Error executing DDL "create index idx_analysis_id on incident_analysis_history (analysis_history_id)" via JDBC Statement
+
+org.hibernate.tool.schema.spi.CommandAcceptanceException: Error executing DDL "create index idx_analysis_id on incident_analysis_history (analysis_history_id)" via JDBC Statement
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:67) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlString(AbstractSchemaMigrator.java:581) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applySqlStrings(AbstractSchemaMigrator.java:526) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.applyIndexes(AbstractSchemaMigrator.java:348) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.tool.schema.internal.GroupedSchemaMigratorImpl.performTablesMigration(GroupedSchemaMigratorImpl.java:88) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.performMigration(AbstractSchemaMigrator.java:220) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.tool.schema.internal.AbstractSchemaMigrator.doMigration(AbstractSchemaMigrator.java:123) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.performDatabaseAction(SchemaManagementToolCoordinator.java:196) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.tool.schema.spi.SchemaManagementToolCoordinator.process(SchemaManagementToolCoordinator.java:85) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.internal.SessionFactoryImpl.<init>(SessionFactoryImpl.java:335) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.boot.internal.SessionFactoryBuilderImpl.build(SessionFactoryBuilderImpl.java:471) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.hibernate.jpa.boot.internal.EntityManagerFactoryBuilderImpl.build(EntityManagerFactoryBuilderImpl.java:1498) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	at org.springframework.orm.jpa.vendor.SpringHibernateJpaPersistenceProvider.createContainerEntityManagerFactory(SpringHibernateJpaPersistenceProvider.java:58) ~[spring-orm-5.3.29.jar!/:5.3.29]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.createNativeEntityManagerFactory(LocalContainerEntityManagerFactoryBean.java:365) ~[spring-orm-5.3.29.jar!/:5.3.29]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.buildNativeEntityManagerFactory(AbstractEntityManagerFactoryBean.java:409) ~[spring-orm-5.3.29.jar!/:5.3.29]
+	at org.springframework.orm.jpa.AbstractEntityManagerFactoryBean.afterPropertiesSet(AbstractEntityManagerFactoryBean.java:396) ~[spring-orm-5.3.29.jar!/:5.3.29]
+	at org.springframework.orm.jpa.LocalContainerEntityManagerFactoryBean.afterPropertiesSet(LocalContainerEntityManagerFactoryBean.java:341) ~[spring-orm-5.3.29.jar!/:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.invokeInitMethods(AbstractAutowireCapableBeanFactory.java:1863) ~[spring-beans-5.3.29.jar!/:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.initializeBean(AbstractAutowireCapableBeanFactory.java:1800) ~[spring-beans-5.3.29.jar!/:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:620) ~[spring-beans-5.3.29.jar!/:5.3.29]
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:542) ~[spring-beans-5.3.29.jar!/:5.3.29]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:335) ~[spring-beans-5.3.29.jar!/:5.3.29]
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:234) ~[spring-beans-5.3.29.jar!/:5.3.29]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:333) ~[spring-beans-5.3.29.jar!/:5.3.29]
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:208) ~[spring-beans-5.3.29.jar!/:5.3.29]
+	at org.springframework.context.support.AbstractApplicationContext.getBean(AbstractApplicationContext.java:1157) ~[spring-context-5.3.29.jar!/:5.3.29]
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:911) ~[spring-context-5.3.29.jar!/:5.3.29]
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:583) ~[spring-context-5.3.29.jar!/:5.3.29]
+	at org.springframework.boot.web.servlet.context.ServletWebServerApplicationContext.refresh(ServletWebServerApplicationContext.java:147) ~[spring-boot-2.7.14.jar!/:2.7.14]
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:731) ~[spring-boot-2.7.14.jar!/:2.7.14]
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:408) ~[spring-boot-2.7.14.jar!/:2.7.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:307) ~[spring-boot-2.7.14.jar!/:2.7.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1303) ~[spring-boot-2.7.14.jar!/:2.7.14]
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:1292) ~[spring-boot-2.7.14.jar!/:2.7.14]
+	at com.ziggo.diagnosis.LogDiagnosisApplication.main(LogDiagnosisApplication.java:9) ~[classes!/:1.0.0]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke0(Native Method) ~[na:na]
+	at java.base/jdk.internal.reflect.NativeMethodAccessorImpl.invoke(NativeMethodAccessorImpl.java:77) ~[na:na]
+	at java.base/jdk.internal.reflect.DelegatingMethodAccessorImpl.invoke(DelegatingMethodAccessorImpl.java:43) ~[na:na]
+	at java.base/java.lang.reflect.Method.invoke(Method.java:568) ~[na:na]
+	at org.springframework.boot.loader.MainMethodRunner.run(MainMethodRunner.java:49) ~[log-diagnosis-tool-1.0.0.jar:1.0.0]
+	at org.springframework.boot.loader.Launcher.launch(Launcher.java:108) ~[log-diagnosis-tool-1.0.0.jar:1.0.0]
+	at org.springframework.boot.loader.Launcher.launch(Launcher.java:58) ~[log-diagnosis-tool-1.0.0.jar:1.0.0]
+	at org.springframework.boot.loader.JarLauncher.main(JarLauncher.java:65) ~[log-diagnosis-tool-1.0.0.jar:1.0.0]
+Caused by: org.h2.jdbc.JdbcSQLSyntaxErrorException: Index "IDX_ANALYSIS_ID" already exists; SQL statement:
+create index idx_analysis_id on incident_analysis_history (analysis_history_id) [42111-214]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:502) ~[h2-2.1.214.jar!/:na]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:477) ~[h2-2.1.214.jar!/:na]
+	at org.h2.message.DbException.get(DbException.java:223) ~[h2-2.1.214.jar!/:na]
+	at org.h2.message.DbException.get(DbException.java:199) ~[h2-2.1.214.jar!/:na]
+	at org.h2.command.ddl.CreateIndex.update(CreateIndex.java:74) ~[h2-2.1.214.jar!/:na]
+	at org.h2.command.CommandContainer.update(CommandContainer.java:169) ~[h2-2.1.214.jar!/:na]
+	at org.h2.command.Command.executeUpdate(Command.java:252) ~[h2-2.1.214.jar!/:na]
+	at org.h2.jdbc.JdbcStatement.executeInternal(JdbcStatement.java:252) ~[h2-2.1.214.jar!/:na]
+	at org.h2.jdbc.JdbcStatement.execute(JdbcStatement.java:223) ~[h2-2.1.214.jar!/:na]
+	at com.zaxxer.hikari.pool.ProxyStatement.execute(ProxyStatement.java:94) ~[HikariCP-4.0.3.jar!/:na]
+	at com.zaxxer.hikari.pool.HikariProxyStatement.execute(HikariProxyStatement.java) ~[HikariCP-4.0.3.jar!/:na]
+	at org.hibernate.tool.schema.internal.exec.GenerationTargetToDatabase.accept(GenerationTargetToDatabase.java:54) ~[hibernate-core-5.6.15.Final.jar!/:5.6.15.Final]
+	... 42 common frames omitted
+
+2026-01-27 20:11:48.768  INFO 10348 --- [           main] o.h.e.t.j.p.i.JtaPlatformInitiator       : HHH000490: Using JtaPlatform implementation: [org.hibernate.engine.transaction.jta.platform.internal.NoJtaPlatform]
+2026-01-27 20:11:48.917  INFO 10348 --- [           main] c.z.d.service.AIDiagnosisService         : Internal AI Framework service initialized successfully
+2026-01-27 20:11:48.918  INFO 10348 --- [           main] c.z.d.service.AIDiagnosisService         : API URL: https://ai-framework1:8085/api/v1/call_llm
+2026-01-27 20:11:48.919  INFO 10348 --- [           main] c.z.d.service.AIDiagnosisService         : Model: gpt-4.1
+2026-01-27 20:11:51.953  WARN 10348 --- [           main] JpaBaseConfiguration$JpaWebConfiguration : spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-01-27 20:11:53.291  INFO 10348 --- [           main] c.z.diagnosis.LogDiagnosisApplication    : Started LogDiagnosisApplication in 17.434 seconds (JVM running for 18.656)
+2026-01-27 20:12:46.079  INFO 10348 --- [nio-8080-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-01-27 20:13:23.186  INFO 10348 --- [nio-8080-exec-5] c.z.d.controller.LogAnalysisController   : Received request for trend analysis for 7 days
+2026-01-27 20:13:23.191  INFO 10348 --- [nio-8080-exec-5] c.z.d.service.TrendAnalysisService       : Calculating trend analysis for period: 2026-01-20T20:13:23.191237700 to 2026-01-27T20:13:23.191237700
+2026-01-27 20:14:40.218  INFO 10348 --- [nio-8080-exec-3] c.z.d.controller.LogAnalysisController   : Received request to get all Git branches for path: null
+2026-01-27 20:14:40.450  INFO 10348 --- [nio-8080-exec-3] com.ziggo.diagnosis.util.GitUtil         : Retrieved 17 branches from repository: C:/Users/tanmaykh/.vscode/customization
+2026-01-27 20:14:40.658  INFO 10348 --- [nio-8080-exec-3] com.ziggo.diagnosis.util.GitUtil         : Detected Git branch: hps1606 from repository: C:/Users/tanmaykh/.vscode/customization
+2026-01-27 20:14:40.659  INFO 10348 --- [nio-8080-exec-3] c.z.d.controller.LogAnalysisController   : Returning 17 branches, current branch: hps1606
+2026-01-27 20:14:54.064  INFO 10348 --- [nio-8080-exec-8] c.z.d.controller.LogAnalysisController   : Received request for trend analysis for 7 days
+2026-01-27 20:14:54.065  INFO 10348 --- [nio-8080-exec-8] c.z.d.service.TrendAnalysisService       : Calculating trend analysis for period: 2026-01-20T20:14:54.065108 to 2026-01-27T20:14:54.065108
+2026-01-27 20:14:56.284  INFO 10348 --- [nio-8080-exec-1] c.z.d.controller.LogAnalysisController   : Received request for trend analysis for 7 days
+2026-01-27 20:14:56.285  INFO 10348 --- [nio-8080-exec-1] c.z.d.service.TrendAnalysisService       : Calculating trend analysis for period: 2026-01-20T20:14:56.285593500 to 2026-01-27T20:14:56.285593500
+2026-01-27 20:14:57.778  INFO 10348 --- [nio-8080-exec-5] c.z.d.controller.LogAnalysisController   : Received request to get all Git branches for path: null
+2026-01-27 20:14:57.968  INFO 10348 --- [nio-8080-exec-5] com.ziggo.diagnosis.util.GitUtil         : Retrieved 17 branches from repository: C:/Users/tanmaykh/.vscode/customization
+2026-01-27 20:14:58.121  INFO 10348 --- [nio-8080-exec-5] com.ziggo.diagnosis.util.GitUtil         : Detected Git branch: hps1606 from repository: C:/Users/tanmaykh/.vscode/customization
+2026-01-27 20:14:58.122  INFO 10348 --- [nio-8080-exec-5] c.z.d.controller.LogAnalysisController   : Returning 17 branches, current branch: hps1606
+2026-01-28 00:06:36.531  WARN 10348 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=2h32m18s720ms822µs600ns).
+2026-01-28 08:53:16.269  WARN 10348 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=7h54m38s957ms295µs200ns).
+2026-01-28 14:11:33.372  WARN 10348 --- [l-1 housekeeper] com.zaxxer.hikari.pool.HikariPool        : HikariPool-1 - Thread starvation or clock leap detected (housekeeper delta=23m12s301ms758µs100ns).

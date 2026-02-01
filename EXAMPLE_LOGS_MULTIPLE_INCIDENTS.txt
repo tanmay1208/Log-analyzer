@@ -1,0 +1,114 @@
+# Example Log Traces for Testing Multiple Incidents
+# Copy and paste these into the Log Diagnosis Tool to test incident analysis
+
+# ============================================
+# EXAMPLE 1: Multiple Order Failures (3 Incidents)
+# ============================================
+
+{"Timestamp":"2026-01-27T10:00:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Failed to Send Closure request to Sigma for orderId=1065572156","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1065572156","ACTIVITY_ID":"019BE39036DA779C996139E88D11A4DD","ACTIVITY_NAME":"Send Closure request to Sigma","PLAN_ID":"PLAN123456"},"ContainerID":"pod-abc123","HostID":"host-xyz789"}
+{"Timestamp":"2026-01-27T10:00:05.000Z","Severity":"INFO","Component":"dop-backend","Message":"before completeActivity for activityId=019BE39036DA779C996139E88D11A4DD"}
+{"Timestamp":"2026-01-27T10:02:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Failed to Send Closure request to Sigma for orderId=1065572156","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1065572156","ACTIVITY_ID":"019BE39036DA779C996139E88D11A4DD","ACTIVITY_NAME":"Send Closure request to Sigma","PLAN_ID":"PLAN123456"},"ContainerID":"pod-abc123","HostID":"host-xyz789"}
+{"Timestamp":"2026-01-27T10:04:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Failed to Send Closure request to Sigma for orderId=1065572156","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1065572156","ACTIVITY_ID":"019BE39036DA779C996139E88D11A4DD","ACTIVITY_NAME":"Send Closure request to Sigma","PLAN_ID":"PLAN123456"},"ContainerID":"pod-abc123","HostID":"host-xyz789"}
+{"Timestamp":"2026-01-27T11:00:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Database connection failed","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1065572157"},"Class":"com.ziggo.customization.dao.OrderDAO"}
+ERROR: java.sql.SQLException: Connection refused: connect
+    at com.ziggo.customization.dao.OrderDAO.getOrder(OrderDAO.java:45)
+    at com.ziggo.customization.service.OrderService.processOrder(OrderService.java:78)
+    at com.ziggo.customization.controller.OrderController.createOrder(OrderController.java:123)
+2026-01-27 12:00:00 ERROR com.ziggo.customization.service.PaymentService - NullPointerException in validatePayment
+java.lang.NullPointerException
+    at com.ziggo.customization.service.PaymentService.validatePayment(PaymentService.java:78)
+    at com.ziggo.customization.service.PaymentService.processPayment(PaymentService.java:45)
+orderId=1065572158
+
+# ============================================
+# EXAMPLE 2: Multiple Workflow Failures (4 Incidents)
+# ============================================
+
+{"Timestamp":"2026-01-28T09:15:00.000Z","Severity":"ERROR","Component":"odo-workflow","Message":"Activity execution failed","AdditionalPayload":{"ROOT_ORDER_ID":"1074737655_0","ACTIVITY_ID":"019B8D62B209701A95351D1B1488068F","ACTIVITY_NAME":"ShipmentPODProvisioningActivity","PLAN_ID":"PLAN789012"},"ContainerID":"pod-def456","HostID":"host-abc123"}
+{"Timestamp":"2026-01-28T09:15:30.000Z","Severity":"ERROR","Component":"odo-workflow","Message":"Activity execution failed","AdditionalPayload":{"ROOT_ORDER_ID":"1074737655_0","ACTIVITY_ID":"019B8D62B209701A95351D1B1488068F","ACTIVITY_NAME":"ShipmentPODProvisioningActivity","PLAN_ID":"PLAN789012"},"ContainerID":"pod-def456","HostID":"host-abc123"}
+{"Timestamp":"2026-01-28T09:20:00.000Z","Severity":"ERROR","Component":"som-integration","Message":"Failed to update order status in SOM","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1074737656_1","ACTIVITY_ID":"019C1E73C310812B06462E2C2599170G","ACTIVITY_NAME":"Update Order Status","PLAN_ID":"PLAN789013"},"ContainerID":"pod-ghi789","HostID":"host-def456"}
+{"Timestamp":"2026-01-28T09:25:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Timeout waiting for external system response","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1074737657_2","ACTIVITY_ID":"019D2F84D421923C17573F3D36A0281H","ACTIVITY_NAME":"Validate Customer Data","PLAN_ID":"PLAN789014"},"ContainerID":"pod-jkl012","HostID":"host-ghi789"}
+{"Timestamp":"2026-01-28T09:30:00.000Z","Severity":"ERROR","Component":"ziggo-listener-app","Message":"Failed to process message from queue","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1074737658_3","PNAME_IS_UNDEFINED":"true"},"ContainerID":"pod-mno345","HostID":"host-jkl012"}
+ERROR: com.ziggo.customization.exception.QueueProcessingException: Message processing failed
+    at com.ziggo.customization.listener.MessageListener.processMessage(MessageListener.java:89)
+    at com.ziggo.customization.listener.MessageListener.onMessage(MessageListener.java:45)
+
+# ============================================
+# EXAMPLE 3: Mixed Error Types (5 Incidents)
+# ============================================
+
+{"Timestamp":"2026-01-29T14:00:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"External API call failed","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1080000001","ACTIVITY_ID":"019E3G95E532034D28684G4E47B1392I","ACTIVITY_NAME":"Call External Payment Gateway","PLAN_ID":"PLAN999001"},"ContainerID":"pod-pqr678","HostID":"host-mno345"}
+{"Timestamp":"2026-01-29T14:01:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"External API call failed","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1080000001","ACTIVITY_ID":"019E3G95E532034D28684G4E47B1392I","ACTIVITY_NAME":"Call External Payment Gateway","PLAN_ID":"PLAN999001"},"ContainerID":"pod-pqr678","HostID":"host-mno345"}
+2026-01-29 14:05:00 ERROR com.ziggo.customization.service.InventoryService - OutOfStockException
+com.ziggo.customization.exception.OutOfStockException: Product SKU12345 is out of stock
+    at com.ziggo.customization.service.InventoryService.checkAvailability(InventoryService.java:112)
+    at com.ziggo.customization.service.OrderService.validateOrder(OrderService.java:89)
+orderId=1080000002
+{"Timestamp":"2026-01-29T14:10:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Authentication failed for external service","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1080000003","ACTIVITY_ID":"019F4H06F643145E39795H5F58C2403J","ACTIVITY_NAME":"Authenticate with ODO","PLAN_ID":"PLAN999002"},"ContainerID":"pod-stu901","HostID":"host-pqr678"}
+{"Timestamp":"2026-01-29T14:15:00.000Z","Severity":"ERROR","Component":"database-service","Message":"Transaction rollback failed","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1080000004"},"Class":"com.ziggo.customization.dao.TransactionDAO"}
+ERROR: java.sql.SQLTransactionRollbackException: Deadlock detected
+    at com.ziggo.customization.dao.TransactionDAO.rollback(TransactionDAO.java:67)
+    at com.ziggo.customization.service.TransactionService.handleFailure(TransactionService.java:134)
+2026-01-29 14:20:00 FATAL com.ziggo.customization.service.NotificationService - Critical: Notification service unavailable
+java.lang.RuntimeException: Notification service connection lost
+    at com.ziggo.customization.service.NotificationService.sendNotification(NotificationService.java:56)
+orderId=1080000005
+
+# ============================================
+# EXAMPLE 4: Retry Patterns with Multiple Orders (3 Incidents with Retries)
+# ============================================
+
+{"Timestamp":"2026-01-30T08:00:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Failed to Send Closure request to Sigma for orderId=1091111111","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1091111111","ACTIVITY_ID":"019G5I17G754256F40806I6G69D3514K","ACTIVITY_NAME":"Send Closure request to Sigma","PLAN_ID":"PLAN111111"},"ContainerID":"pod-vwx234","HostID":"host-stu901"}
+{"Timestamp":"2026-01-30T08:02:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Failed to Send Closure request to Sigma for orderId=1091111111","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1091111111","ACTIVITY_ID":"019G5I17G754256F40806I6G69D3514K","ACTIVITY_NAME":"Send Closure request to Sigma","PLAN_ID":"PLAN111111"},"ContainerID":"pod-vwx234","HostID":"host-stu901"}
+{"Timestamp":"2026-01-30T08:04:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Failed to Send Closure request to Sigma for orderId=1091111111","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1091111111","ACTIVITY_ID":"019G5I17G754256F40806I6G69D3514K","ACTIVITY_NAME":"Send Closure request to Sigma","PLAN_ID":"PLAN111111"},"ContainerID":"pod-vwx234","HostID":"host-stu901"}
+{"Timestamp":"2026-01-30T08:06:00.000Z","Severity":"INFO","Component":"dop-backend","Message":"Retrying activity execution","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1091111111","ACTIVITY_ID":"019G5I17G754256F40806I6G69D3514K"}}
+{"Timestamp":"2026-01-30T08:08:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Failed to Send Closure request to Sigma for orderId=1091111111","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1091111111","ACTIVITY_ID":"019G5I17G754256F40806I6G69D3514K","ACTIVITY_NAME":"Send Closure request to Sigma","PLAN_ID":"PLAN111111"},"ContainerID":"pod-vwx234","HostID":"host-stu901"}
+{"Timestamp":"2026-01-30T09:00:00.000Z","Severity":"ERROR","Component":"odo-workflow","Message":"Workflow step validation failed","AdditionalPayload":{"ROOT_ORDER_ID":"1092222222_0","ACTIVITY_ID":"019H6J28H865367G51917J7H70E4625L","ACTIVITY_NAME":"Validate Order Data","PLAN_ID":"PLAN222222"},"ContainerID":"pod-yza567","HostID":"host-vwx234"}
+{"Timestamp":"2026-01-30T09:05:00.000Z","Severity":"ERROR","Component":"odo-workflow","Message":"Workflow step validation failed","AdditionalPayload":{"ROOT_ORDER_ID":"1092222222_0","ACTIVITY_ID":"019H6J28H865367G51917J7H70E4625L","ACTIVITY_NAME":"Validate Order Data","PLAN_ID":"PLAN222222"},"ContainerID":"pod-yza567","HostID":"host-vwx234"}
+2026-01-30 10:00:00 ERROR com.ziggo.customization.service.ShippingService - ShippingAddressException
+com.ziggo.customization.exception.ShippingAddressException: Invalid shipping address format
+    at com.ziggo.customization.service.ShippingService.validateAddress(ShippingService.java:145)
+    at com.ziggo.customization.service.OrderService.processShipping(OrderService.java:201)
+orderId=1093333333
+
+# ============================================
+# EXAMPLE 5: Complex Scenario - Multiple Components (6 Incidents)
+# ============================================
+
+{"Timestamp":"2026-01-31T11:00:00.000Z","Severity":"ERROR","Component":"dop-backend","Message":"Failed to Send Closure request to Sigma for orderId=1104444444","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1104444444","ACTIVITY_ID":"019I7K39I976478H62028K8I81F5736M","ACTIVITY_NAME":"Send Closure request to Sigma","PLAN_ID":"PLAN333333"},"ContainerID":"pod-bcd890","HostID":"host-yza567"}
+{"Timestamp":"2026-01-31T11:05:00.000Z","Severity":"ERROR","Component":"som-integration","Message":"SOM API returned 500 error","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1105555555","ACTIVITY_ID":"019J8L40J087589I73139L9J92G6847N","ACTIVITY_NAME":"Update SOM Order","PLAN_ID":"PLAN444444"},"ContainerID":"pod-efg123","HostID":"host-bcd890"}
+{"Timestamp":"2026-01-31T11:10:00.000Z","Severity":"ERROR","Component":"odo-workflow","Message":"Workflow execution timeout","AdditionalPayload":{"ROOT_ORDER_ID":"1106666666_0","ACTIVITY_ID":"019K9M51K198690J84240M0K03H7958O","ACTIVITY_NAME":"Process Order Workflow","PLAN_ID":"PLAN555555"},"ContainerID":"pod-hij456","HostID":"host-efg123"}
+2026-01-31 11:15:00 ERROR com.ziggo.customization.service.CustomerService - CustomerNotFoundException
+com.ziggo.customization.exception.CustomerNotFoundException: Customer ID 12345 not found
+    at com.ziggo.customization.service.CustomerService.getCustomer(CustomerService.java:78)
+    at com.ziggo.customization.service.OrderService.createOrder(OrderService.java:112)
+orderId=1107777777
+{"Timestamp":"2026-01-31T11:20:00.000Z","Severity":"ERROR","Component":"payment-gateway","Message":"Payment authorization failed","AdditionalPayload":{"EXTERNAL_ORDER_ID":"1108888888","ACTIVITY_ID":"019L0N62L209701K95351N1L14I8069P","ACTIVITY_NAME":"Authorize Payment","PLAN_ID":"PLAN666666"},"ContainerID":"pod-klm789","HostID":"host-hij456"}
+ERROR: java.sql.SQLException: Connection pool exhausted
+    at com.ziggo.customization.dao.OrderDAO.getOrderById(OrderDAO.java:89)
+    at com.ziggo.customization.service.OrderService.retrieveOrder(OrderService.java:156)
+orderId=1109999999
+
+# ============================================
+# INSTRUCTIONS:
+# ============================================
+# 1. Copy any of the examples above
+# 2. Paste into the Log Diagnosis Tool textarea
+# 3. Click "Analyze Error"
+# 4. Go to "Incident Analysis" tab
+# 5. You should see multiple incidents displayed in separate cards
+# 6. Each incident will have:
+#    - Correlation ID (orderId)
+#    - Activity information
+#    - Failure classification
+#    - Impact Assessment (highlighted tile)
+#    - Retry detection (if applicable)
+#    - Recommended actions
+#
+# Each example will generate different numbers of incidents:
+# - Example 1: 3 incidents
+# - Example 2: 4 incidents  
+# - Example 3: 5 incidents
+# - Example 4: 3 incidents (with retry patterns)
+# - Example 5: 6 incidents
+
